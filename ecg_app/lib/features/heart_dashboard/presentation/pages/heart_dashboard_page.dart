@@ -36,10 +36,13 @@ class _HeartDashboardPageState extends State<HeartDashboardPage> {
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
-            child: CircleAvatar(
-              radius: 18,
-              backgroundColor: AppColors.primary.withValues(alpha: 0.15),
-              child: Icon(AppImages.profile, color: AppColors.primary, size: 20),
+            child: GestureDetector(
+              onTap: () => Navigator.pushNamed(context, '/profile'),
+              child: CircleAvatar(
+                radius: 18,
+                backgroundColor: AppColors.primary.withValues(alpha: 0.15),
+                child: Icon(AppImages.profile, color: AppColors.primary, size: 20),
+              ),
             ),
           ),
         ],
@@ -111,7 +114,21 @@ class _HeartDashboardPageState extends State<HeartDashboardPage> {
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
-        onTap: (i) => setState(() => _selectedIndex = i),
+        onTap: (i) {
+          if (i == _selectedIndex) return;
+          setState(() => _selectedIndex = i);
+          switch (i) {
+            case 1:
+              Navigator.pushNamed(context, '/ecg');
+              break;
+            case 2:
+              Navigator.pushNamed(context, '/history');
+              break;
+            case 3:
+              Navigator.pushNamed(context, '/profile');
+              break;
+          }
+        },
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.show_chart), label: 'ECG'),

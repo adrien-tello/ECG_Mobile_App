@@ -110,7 +110,21 @@ class _EcgAnalysisPageState extends State<EcgAnalysisPage> {
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
-        onTap: (i) => setState(() => _selectedIndex = i),
+        onTap: (i) {
+          if (i == _selectedIndex) return;
+          setState(() => _selectedIndex = i);
+          switch (i) {
+            case 0:
+              Navigator.pushNamedAndRemoveUntil(context, '/', (_) => false);
+              break;
+            case 2:
+              Navigator.pushNamed(context, '/history');
+              break;
+            case 3:
+              Navigator.pushNamed(context, '/profile');
+              break;
+          }
+        },
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.show_chart), label: 'ECG'),
